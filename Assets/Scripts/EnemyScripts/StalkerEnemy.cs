@@ -47,6 +47,11 @@ public class StalkerEnemy : Enemy
 
     protected override void Update()
     {
+        if (GameManager.IsGameOver)
+        {
+            if (agent != null && agent.isOnNavMesh) agent.isStopped = true;
+            return;
+        }
         if (player == null || playerCamera == null || hasAttacked) return;
 
         // Stalker'ýn kendi gövdesi þu an kameranýn çizdiði alanda mý?
@@ -194,6 +199,7 @@ public class StalkerEnemy : Enemy
     {
         hasAttacked = true;
         agent.isStopped = true;
+        GameManager.TriggerGameOver();
         Debug.Log("Stalker arkandan yaklaþtý ve vurdu! Oyun Bitti.");
     }
 }

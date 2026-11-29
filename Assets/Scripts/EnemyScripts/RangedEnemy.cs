@@ -9,6 +9,12 @@ public class RangedEnemy : Enemy
 
     protected override void Update()
     {
+        if (GameManager.IsGameOver)
+        {
+            if (agent != null && agent.isOnNavMesh) agent.isStopped = true;
+            return;
+        }
+
         // Burada base.Update() ÇAÐIRMIYORUZ.
         // Çünkü Uzakçý düþman oyuncuyu gördüðü an yürümeyi býrakýp niþan almalý.
         if (player == null || hasAttacked) return;
@@ -68,6 +74,7 @@ public class RangedEnemy : Enemy
     protected override void Attack()
     {
         hasAttacked = true;
+        GameManager.TriggerGameOver();
         Debug.Log("Uzakçý düþman 2 saniye niþan aldý ve vurdu! Oyun Bitti.");
         // Ýleride buraya ateþ efekti/sesi ve Game Over tetikleyicisi gelecek
     }

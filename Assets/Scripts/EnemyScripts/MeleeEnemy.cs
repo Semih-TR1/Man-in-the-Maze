@@ -37,7 +37,7 @@ public class MeleeEnemy : Enemy
     {
         hasAttacked = true;
         agent.isStopped = true;
-
+        GameManager.TriggerGameOver();
         Debug.Log("Yakýncý düþman vurdu! Oyun Bitti.");
         // Ýleride buraya Game Over ekranýný tetikleyen kod gelecek
     }
