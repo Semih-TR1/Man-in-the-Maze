@@ -36,6 +36,11 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GameManager.IsGameOver)
+        {
+            playerRB.linearVelocity = Vector3.zero;
+            return;
+        }
         ReadMovementInput();
         
     }
