@@ -12,6 +12,7 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void Awake()
     {
+        
         agent = GetComponent<NavMeshAgent>();
     }
 
@@ -32,7 +33,7 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void Update()
     {
-        if (player == null) return;
+        if (player == null || GameManager.IsGameOver) return;
 
         Move();
     }
@@ -61,4 +62,6 @@ public abstract class Enemy : MonoBehaviour
 
     // Her düþmanýn saldýrý þekli farklý olacaðý için gövdesini alt sýnýflar dolduracak
     protected abstract void Attack();
+
+
 }

@@ -38,7 +38,8 @@ public class PlayerController : MonoBehaviour
     {
         if (GameManager.IsGameOver)
         {
-            playerRB.linearVelocity = Vector3.zero;
+            movementInput = Vector3.zero;
+            actions.Player.Disable();
             return;
         }
         ReadMovementInput();
