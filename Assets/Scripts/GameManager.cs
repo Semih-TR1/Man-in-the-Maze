@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
-
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
@@ -8,8 +9,11 @@ public class GameManager : MonoBehaviour
     public static int CollectedNotes = 0;
     public static int TotalNotes = 8;
 
+    
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI interactPromptText;
+    [SerializeField] private GameObject gameOverUI;
+    [SerializeField] private TextMeshProUGUI winText;
 
     private void Awake()
     {
@@ -28,6 +32,8 @@ public class GameManager : MonoBehaviour
         CollectedNotes++;
         Debug.Log($"Toplanan Not: {CollectedNotes}/{TotalNotes}");
 
+
+
         if (CollectedNotes < TotalNotes)
         {
             // Henüz 8 not olmadýysa sýradaki notu rastgele bir noktada oluþtur
@@ -38,6 +44,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
+            Instance.winText.gameObject.SetActive(true);
             Debug.Log("Tüm notlar toplandý! Oyunu Kazandýn!");
             // Ýleride buraya kazanma ekraný veya çýkýþ kapýsý açýlma kodu gelecek
         }
@@ -56,9 +63,21 @@ public class GameManager : MonoBehaviour
         if (IsGameOver) return;
 
         IsGameOver = true;
-        if (Instance != null) Instance.SetInteractPrompt(false);
+
+        if (Instance != null)
+        {
+            Instance.SetInteractPrompt(false);
+            if (Instance.gameOverUI != null) Instance.gameOverUI.SetActive(true);
+        }
+
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+    }
+
+    public void RestartGame()
+    {
+        // Aktif olan mevcut sahneyi baþtan yükler
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
