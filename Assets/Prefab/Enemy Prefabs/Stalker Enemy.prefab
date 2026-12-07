@@ -125,7 +125,7 @@ NavMeshAgent:
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
-  m_Acceleration: 8
+  m_Acceleration: 8.8
   avoidancePriority: 50
   m_AngularSpeed: 120
   m_StoppingDistance: 0
@@ -151,8 +151,9 @@ MonoBehaviour:
   health: 1
   moveSpeed: 5.5
   playerCamera: {fileID: 0}
-  stalkSpeed: 5.5
-  ambushSpeed: 9
+  flashlight: {fileID: 0}
+  stalkSpeed: 7
+  ambushSpeed: 10
   retreatSpeed: 5
   attackRange: 2
   lookAheadDistance: 1.2

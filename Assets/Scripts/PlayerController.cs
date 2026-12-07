@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -19,6 +20,13 @@ public class PlayerController : MonoBehaviour
     [Header("Look Settings")]
     [SerializeField] private Transform playerCamera;
     [SerializeField] private float mouseSensitivity = 20f;
+
+    [Header("Holding Items")]
+    [SerializeField] private GameObject gun;
+    [SerializeField] private GameObject flashlight;
+
+
+
 
     private void Awake()
     {
@@ -43,6 +51,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
         ReadMovementInput();
+        SwitchHoldingItem();
         
     }
     private void FixedUpdate()
@@ -68,6 +77,7 @@ public class PlayerController : MonoBehaviour
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
         playerCamera.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+        
 
         // Saða-sola bakýþ: Ana Player gövdesini Y ekseninde döndürür
 
@@ -81,5 +91,23 @@ public class PlayerController : MonoBehaviour
         movementVectorZ = input.y * transform.forward;
 
         movementInput = movementVectorX + movementVectorZ;
+    }
+
+    private void SwitchHoldingItem()
+    {
+        if (actions.Player.Previous.WasPressedThisFrame())
+        {
+            gun.SetActive(true);
+            flashlight.SetActive(false);
+            return;
+        }
+        if (actions.Player.Next.WasPressedThisFrame())
+        {
+            gun.SetActive(false);
+            flashlight.SetActive(true);
+            return;
+        }
+
+        return;
     }
 }
