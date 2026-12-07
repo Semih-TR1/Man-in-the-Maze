@@ -6,6 +6,7 @@ public class StalkerEnemy : Enemy
 {
     [Header("Camera Reference")]
     [SerializeField] private Camera playerCamera; // Boþ býrakýrsan MainCamera'yý otomatik bulur
+    [SerializeField] private GameObject flashlight;
 
     [Header("Stalker Speeds")]
     [SerializeField] private float stalkSpeed = 6f;      // Gizlice yaklaþma hýzý
@@ -26,6 +27,9 @@ public class StalkerEnemy : Enemy
     {
         base.Awake();
         enemyCollider = GetComponent<Collider>();
+        // playerCamera'nýn parent'ýnýn 3. child'ýný (index 2) alýr
+        playerCamera = GameObject.FindWithTag("MainCamera").GetComponent<Camera>();
+        flashlight = playerCamera.transform.GetChild(1).gameObject;
     }
 
     protected override void Start()
@@ -68,6 +72,7 @@ public class StalkerEnemy : Enemy
             // Kamera alanýndan çýktý (duvar arkasýna girdi veya oyuncu kafasýný çevirdi)
             isRetreating = false;
         }
+
 
         if (isRetreating)
         {
@@ -148,11 +153,14 @@ public class StalkerEnemy : Enemy
     // Verilen kutunun hem kameranýn görüþ piramidinde olup olmadýðýný hem de duvar arkasýnda kalýp kalmadýðýný kontrol eder
     private bool IsBoxInCameraView(Vector3 center, Vector3 size)
     {
-        Plane[] frustumPlanes = GeometryUtility.CalculateFrustumPlanes(playerCamera);
+        if (flashlight.activeSelf)
+        {
+            Plane[] frustumPlanes = GeometryUtility.CalculateFrustumPlanes(playerCamera);
         Bounds bounds = new Bounds(center, size);
 
-        // 1. Kameranýn çizdiði piramidin dýþýndaysa direkt false
-        if (!GeometryUtility.TestPlanesAABB(frustumPlanes, bounds))
+        
+            // 1. Kameranýn çizdiði piramidin dýþýndaysa direkt false
+            if (!GeometryUtility.TestPlanesAABB(frustumPlanes, bounds))
         {
             return false;
         }
@@ -169,7 +177,12 @@ public class StalkerEnemy : Enemy
         }
 
         // Hiçbir engele çarpmadý ve kamera piramidinin içinde -> Görünüyor!
-        return true;
+        
+            return true;
+
+
+        }
+        return false;
     }
 
     private void RecordBreadcrumb()
