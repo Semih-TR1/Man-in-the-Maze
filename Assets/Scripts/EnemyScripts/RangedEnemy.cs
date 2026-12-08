@@ -6,6 +6,7 @@ public class RangedEnemy : Enemy
     [SerializeField] private float aimDuration = 2f; // Ateþ etmeden önceki bekleme süresi
     private float currentAimTimer = 0f;
     private bool hasAttacked = false;
+    [SerializeField] private GameObject aimLed;
 
     protected override void Update()
     {
@@ -25,6 +26,8 @@ public class RangedEnemy : Enemy
             agent.isStopped = true;
             FacePlayer();
 
+            aimLed.SetActive(true);
+
             currentAimTimer += Time.deltaTime;
 
             if (currentAimTimer >= aimDuration)
@@ -38,6 +41,10 @@ public class RangedEnemy : Enemy
             currentAimTimer = 0f;
             agent.isStopped = false;
             Move();
+            if (aimLed.activeSelf)
+            {
+                aimLed.SetActive(false);
+            }
         }
     }
 

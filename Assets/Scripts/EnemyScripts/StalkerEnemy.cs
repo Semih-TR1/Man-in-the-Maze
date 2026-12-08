@@ -6,7 +6,6 @@ public class StalkerEnemy : Enemy
 {
     [Header("Camera Reference")]
     [SerializeField] private Camera playerCamera; // Boþ býrakýrsan MainCamera'yý otomatik bulur
-    [SerializeField] private GameObject flashlight;
 
     [Header("Stalker Speeds")]
     [SerializeField] private float stalkSpeed = 6f;      // Gizlice yaklaþma hýzý
@@ -29,7 +28,6 @@ public class StalkerEnemy : Enemy
         enemyCollider = GetComponent<Collider>();
         // playerCamera'nýn parent'ýnýn 3. child'ýný (index 2) alýr
         playerCamera = GameObject.FindWithTag("MainCamera").GetComponent<Camera>();
-        flashlight = playerCamera.transform.GetChild(1).gameObject;
     }
 
     protected override void Start()
@@ -152,9 +150,7 @@ public class StalkerEnemy : Enemy
 
     // Verilen kutunun hem kameranýn görüþ piramidinde olup olmadýðýný hem de duvar arkasýnda kalýp kalmadýðýný kontrol eder
     private bool IsBoxInCameraView(Vector3 center, Vector3 size)
-    {
-        if (flashlight.activeSelf)
-        {
+    {       
             Plane[] frustumPlanes = GeometryUtility.CalculateFrustumPlanes(playerCamera);
         Bounds bounds = new Bounds(center, size);
 
@@ -178,11 +174,8 @@ public class StalkerEnemy : Enemy
 
         // Hiçbir engele çarpmadý ve kamera piramidinin içinde -> Görünüyor!
         
-            return true;
-
-
-        }
-        return false;
+            return true;       
+        
     }
 
     private void RecordBreadcrumb()

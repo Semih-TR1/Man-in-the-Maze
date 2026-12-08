@@ -15,11 +15,18 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject gameOverUI;
     [SerializeField] private TextMeshProUGUI winText;
 
+
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip ambianceClip;
+
     private void Awake()
     {
         Instance = this;
         IsGameOver = false;
         CollectedNotes = 0;
+
+        audioSource.clip = ambianceClip;
+        audioSource.Play();
     }
 
     private void Start()
