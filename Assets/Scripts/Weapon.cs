@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Weapon : MonoBehaviour
@@ -15,6 +16,8 @@ public class Weapon : MonoBehaviour
     private InputSystem_Actions inputActions;
     private float nextFireTime = 0f;
     private Vector3 initialLocalPosition;
+
+    [SerializeField]private GameObject muzzleLight;
 
     private void Awake()
     {
@@ -60,6 +63,7 @@ public class Weapon : MonoBehaviour
     {
         // Silahý görsel olarak hafifçe geriye it (geri tepme hissi)
         transform.localPosition = initialLocalPosition - Vector3.forward * recoilDistance;
+        StartCoroutine(FlashMuzzle());
 
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
 
@@ -72,5 +76,12 @@ public class Weapon : MonoBehaviour
                 targetEnemy.TakeDamage(damage);
             }
         }
+    }
+
+    private IEnumerator FlashMuzzle()
+    {
+        muzzleLight.SetActive(true);
+        yield return new WaitForSeconds(0.05f);
+        muzzleLight.SetActive(false);
     }
 }
