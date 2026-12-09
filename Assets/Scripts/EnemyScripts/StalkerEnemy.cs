@@ -13,14 +13,20 @@ public class StalkerEnemy : Enemy
     [SerializeField] private float retreatSpeed = 5f;    // Kameraya yakalanýnca geri çekilme hýzý
 
     [Header("Stalker Distances")]
-    [SerializeField] private float attackRange = 2f;
+    [SerializeField] private float attackRange = 2.5f;
     [SerializeField] private float lookAheadDistance = 1.2f; // Kamera alanýna girmeden kaç metre önce dursun
     [SerializeField] private float breadcrumbStep = 1.0f;    // Rota izi býrakma aralýðý
+
+    [SerializeField] private int damage = 5;
+    [SerializeField] private float attackSpeed = 3;
 
     private Collider enemyCollider;
     private List<Vector3> pathHistory = new List<Vector3>();
     private bool isRetreating = false;
-    private bool hasAttacked = false;
+
+    private float distanceToPlayer;
+
+
 
     protected override void Awake()
     {
@@ -54,7 +60,11 @@ public class StalkerEnemy : Enemy
             if (agent != null && agent.isOnNavMesh) agent.isStopped = true;
             return;
         }
-        if (player == null || playerCamera == null || hasAttacked) return;
+        if (player == null || playerCamera == null ) return;
+
+        distanceToPlayer = Vector3.Distance(transform.position, player.position);
+
+        attackSpeed -= Time.deltaTime;
 
         // Stalker'ýn kendi gövdesi þu an kameranýn çizdiði alanda mý?
         Vector3 bodySize = enemyCollider != null ? enemyCollider.bounds.size : new Vector3(1f, 2f, 1f);
@@ -84,6 +94,11 @@ public class StalkerEnemy : Enemy
 
     private void HandleStalkAndAmbush(Vector3 bodySize)
     {
+        if (distanceToPlayer <= attackRange && attackSpeed <= 0)
+        {
+            Attack();
+
+        }
         // Hedefi güncelle ki NavMesh bir sonraki adým yönünü (steeringTarget) hesaplasýn
         agent.SetDestination(player.position);
 
@@ -114,10 +129,7 @@ public class StalkerEnemy : Enemy
 
         RecordBreadcrumb();
 
-        if (Vector3.Distance(transform.position, player.position) <= attackRange)
-        {
-            Attack();
-        }
+        
     }
 
     private void HandleRetreat()
@@ -203,9 +215,8 @@ public class StalkerEnemy : Enemy
 
     protected override void Attack()
     {
-        hasAttacked = true;
-        agent.isStopped = true;
-        GameManager.TriggerGameOver();
-        Debug.Log("Stalker arkandan yaklaþtý ve vurdu! Oyun Bitti.");
+        attackSpeed = 3;
+        PlayerHealthController.takeDamage(damage);
+        Debug.Log("Stalker arkandan yaklaþtý ve vurdu! "+damage + " hasar verdi.");
     }
 }

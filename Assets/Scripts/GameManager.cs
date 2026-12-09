@@ -85,6 +85,8 @@ public class GameManager : MonoBehaviour
     public void RestartGame()
     {
         // Aktif olan mevcut sahneyi baþtan yükler
+        
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        PlayerHealthController.SetPlayerHealth(10);
     }
 }

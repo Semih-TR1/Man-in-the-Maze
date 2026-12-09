@@ -4,8 +4,9 @@ public class MeleeEnemy : Enemy
 {
     [Header("Melee Settings")]
     [SerializeField] private float attackRange = 2f;
-    private bool hasAttacked = false;
+    [SerializeField] private int damage = 5;
 
+    [SerializeField] private float attackSpeed = 3;
     protected override void Start()
     {
         base.Start();
@@ -22,23 +23,24 @@ public class MeleeEnemy : Enemy
         // Ana sýnýftaki (Enemy) Move() metodunu çalýþtýrarak oyuncuyu takip eder
         base.Update();
 
-        if (player == null || hasAttacked) return;
+        attackSpeed -= Time.deltaTime;
+        if (player == null) return;
 
         // Oyuncu ile düþman arasýndaki mesafeyi ölçer
         float distanceToPlayer = Vector3.Distance(transform.position, player.position);
 
-        if (distanceToPlayer <= attackRange)
+        if (distanceToPlayer <= attackRange && attackSpeed <= 0)
         {
             Attack();
+            
         }
     }
 
     protected override void Attack()
     {
-        hasAttacked = true;
-        agent.isStopped = true;
-        GameManager.TriggerGameOver();
-        Debug.Log("Yakýncý düþman vurdu! Oyun Bitti.");
+        attackSpeed = 3;
+        PlayerHealthController.takeDamage(damage);
+        Debug.Log("Yakýncý düþman vurdu! "+ damage + "hasar verdi.");
         // Ýleride buraya Game Over ekranýný tetikleyen kod gelecek
     }
 }
