@@ -5,9 +5,11 @@ public class RangedEnemy : Enemy
     [Header("Ranged Settings")]
     [SerializeField] private float aimDuration = 2f; // Ateþ etmeden önceki bekleme süresi
     private float currentAimTimer = 0f;
-    private bool hasAttacked = false;
+    
     [SerializeField] private GameObject aimLed;
 
+
+    [SerializeField] private int damage = 3;
     protected override void Update()
     {
         if (GameManager.IsGameOver)
@@ -18,7 +20,7 @@ public class RangedEnemy : Enemy
 
         // Burada base.Update() ÇAÐIRMIYORUZ.
         // Çünkü Uzakçý düþman oyuncuyu gördüðü an yürümeyi býrakýp niþan almalý.
-        if (player == null || hasAttacked) return;
+        if (player == null) return;
 
         if (CanSeePlayer())
         {
@@ -33,6 +35,7 @@ public class RangedEnemy : Enemy
             if (currentAimTimer >= aimDuration)
             {
                 Attack();
+                
             }
         }
         else
@@ -80,9 +83,9 @@ public class RangedEnemy : Enemy
 
     protected override void Attack()
     {
-        hasAttacked = true;
-        GameManager.TriggerGameOver();
-        Debug.Log("Uzakçý düþman 2 saniye niþan aldý ve vurdu! Oyun Bitti.");
+        currentAimTimer = 0;
+        PlayerHealthController.takeDamage(damage);
+        Debug.Log("Uzakçý düþman 2 saniye niþan aldý ve vurdu! " + damage + " hasar verdi.");
         // Ýleride buraya ateþ efekti/sesi ve Game Over tetikleyicisi gelecek
     }
 }

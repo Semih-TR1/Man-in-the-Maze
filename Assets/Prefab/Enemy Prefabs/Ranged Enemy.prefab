@@ -151,8 +151,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RangedEnemy
   health: 1
   moveSpeed: 4.5
-  aimDuration: 2
+  aimDuration: 3
   aimLed: {fileID: 3740248044431496415}
+  damage: 3
 --- !u!1 &3740248044431496415
 GameObject:
   m_ObjectHideFlags: 0

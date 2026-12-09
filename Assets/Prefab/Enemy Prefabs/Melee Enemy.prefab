@@ -127,8 +127,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemy
   health: 2
-  moveSpeed: 6.5
+  moveSpeed: 5.5
   attackRange: 2
+  damage: 3
+  attackSpeed: 3
 --- !u!195 &2585625719092553704
 NavMeshAgent:
   m_ObjectHideFlags: 0
