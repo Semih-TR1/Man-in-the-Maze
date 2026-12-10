@@ -12,7 +12,7 @@ public class RangedEnemy : Enemy
     [SerializeField] private int damage = 3;
     protected override void Update()
     {
-        if (GameManager.IsGameOver)
+        if (GameManager.IsGameOver || GameManager.isGamePaused)
         {
             if (agent != null && agent.isOnNavMesh) agent.isStopped = true;
             return;

@@ -9,6 +9,8 @@ public class GameManager : MonoBehaviour
     public static int CollectedNotes = 0;
     public static int TotalNotes = 8;
 
+    public static bool isGamePaused;
+
     
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI interactPromptText;
@@ -19,11 +21,16 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip ambianceClip;
 
+    
+    [SerializeField] private TextMeshProUGUI noteText;
+    [SerializeField] private TextMeshProUGUI hpText;
+
     private void Awake()
     {
         Instance = this;
         IsGameOver = false;
         CollectedNotes = 0;
+        isGamePaused = true;
 
         audioSource.clip = ambianceClip;
         audioSource.Play();
@@ -34,10 +41,25 @@ public class GameManager : MonoBehaviour
         SetInteractPrompt(false);
     }
 
+    private void Update()
+    {
+        if (PlayerHealthController.GetPlayerHealth() < 0)
+        {
+            hpText.text = "HP: 0";
+            return;
+        }
+        noteText.text = $" {CollectedNotes}/{TotalNotes}";
+        
+        
+        hpText.text = "HP: " + PlayerHealthController.GetPlayerHealth();
+    }
     public static void AddNote()
     {
         CollectedNotes++;
+
+        
         Debug.Log($"Toplanan Not: {CollectedNotes}/{TotalNotes}");
+
 
 
 
@@ -69,6 +91,7 @@ public class GameManager : MonoBehaviour
     {
         if (IsGameOver) return;
 
+        isGamePaused = true;
         IsGameOver = true;
 
         if (Instance != null)
@@ -86,7 +109,9 @@ public class GameManager : MonoBehaviour
     {
         // Aktif olan mevcut sahneyi baþtan yükler
         
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         PlayerHealthController.SetPlayerHealth(10);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        
+        
     }
 }

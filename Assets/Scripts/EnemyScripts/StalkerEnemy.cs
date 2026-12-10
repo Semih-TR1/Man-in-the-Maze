@@ -55,7 +55,7 @@ public class StalkerEnemy : Enemy
 
     protected override void Update()
     {
-        if (GameManager.IsGameOver)
+        if (GameManager.IsGameOver||GameManager.isGamePaused)
         {
             if (agent != null && agent.isOnNavMesh) agent.isStopped = true;
             return;
