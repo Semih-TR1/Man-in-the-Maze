@@ -26,6 +26,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject flashlight;
 
 
+    [SerializeField] private ButtonManager buttonManager;
+
 
 
     private void Awake()
@@ -35,11 +37,7 @@ public class PlayerController : MonoBehaviour
         playerRB = GetComponent<Rigidbody>();
         
     }
-    void Start()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
+    
 
     // Update is called once per frame
     void Update()
@@ -47,15 +45,38 @@ public class PlayerController : MonoBehaviour
         if (GameManager.IsGameOver)
         {
             movementInput = Vector3.zero;
+            playerRB.linearVelocity = Vector3.zero ;
             actions.Player.Disable();
             return;
         }
+        if (actions.Player.Pause.WasPressedThisFrame())
+        {
+            buttonManager.SettingsOpenAndClose();
+        }
+        if (GameManager.isGamePaused)
+        {
+            movementInput = Vector3.zero;
+            playerRB.linearVelocity = Vector3.zero;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            return;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+       
         ReadMovementInput();
         SwitchHoldingItem();
         
     }
     private void FixedUpdate()
     {
+        if (GameManager.isGamePaused)
+        {
+            return;
+        }
         Vector3 targetVelocity = movementInput.normalized * playerSpeed;
         playerRB.linearVelocity = new Vector3(targetVelocity.x, playerRB.linearVelocity.y, targetVelocity.z);
         
@@ -63,6 +84,10 @@ public class PlayerController : MonoBehaviour
     }
     private void LateUpdate()
     {
+        if (GameManager.isGamePaused)
+        {
+            return;
+        }
         HandleLook();
     }
 

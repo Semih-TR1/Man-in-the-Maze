@@ -42,7 +42,8 @@ public class EnemySpawner : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.IsGameOver || player == null) return;
+
+        if (GameManager.IsGameOver || player == null || GameManager.isGamePaused) return;
         if (spawnPoints.Length == 0 || enemyPrefabs.Length == 0) return;
 
         // Sahne içinde ölen/silinen düþmanlarý listeden temizle

@@ -33,7 +33,12 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void Update()
     {
-        if (player == null || GameManager.IsGameOver) return;
+        if (player == null || GameManager.IsGameOver || GameManager.isGamePaused)
+        {
+            agent.isStopped = true;
+
+            return;
+        }
 
         Move();
     }

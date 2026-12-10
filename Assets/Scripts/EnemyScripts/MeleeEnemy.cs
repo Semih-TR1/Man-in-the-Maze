@@ -22,9 +22,18 @@ public class MeleeEnemy : Enemy
     {
         // Ana sýnýftaki (Enemy) Move() metodunu çalýþtýrarak oyuncuyu takip eder
         base.Update();
+        if (player == null || GameManager.isGamePaused)
+        {
+            agent.isStopped = true;
+            return;
+        }
+        else
+        {
+            agent.isStopped = false;
+        }
 
-        attackSpeed -= Time.deltaTime;
-        if (player == null) return;
+            attackSpeed -= Time.deltaTime;
+        
 
         // Oyuncu ile düþman arasýndaki mesafeyi ölçer
         float distanceToPlayer = Vector3.Distance(transform.position, player.position);

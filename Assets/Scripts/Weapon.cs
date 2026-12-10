@@ -46,10 +46,11 @@ public class Weapon : MonoBehaviour
 
     private void Update()
     {
+
         // Silah geri teptiyse yumuþakça eski pozisyonuna dönsün
         transform.localPosition = Vector3.Lerp(transform.localPosition, initialLocalPosition, Time.deltaTime * recoilRecoverySpeed);
 
-        if (GameManager.IsGameOver) return;
+        if (GameManager.IsGameOver|| GameManager.isGamePaused) return;
 
         // Sol týk (Attack) basýldýðýnda ve bekleme süresi dolduðunda ateþ et
         if (inputActions.Player.Attack.WasPressedThisFrame() && Time.time >= nextFireTime)
